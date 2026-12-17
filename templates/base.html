@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Foodie — Good food, good mood{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<nav class="navbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">F</span> foodie<span class="brand-dot">.</span></a>
+  <div class="nav-links"><a href="{{ url_for('index') }}">Home</a><a href="{{ url_for('menu') }}">Explore menu</a>
+  {% if current_user %}<a href="{{ url_for('orders') }}">My orders</a>{% if current_user.role == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}{% endif %}</div>
+  <div class="nav-actions"><a class="cart-link" href="{{ url_for('cart') }}">Bag <span>{{ cart_count }}</span></a>
+  {% if current_user %}<a class="login-link" href="{{ url_for('logout') }}">Logout</a>{% else %}<a class="login-link" href="{{ url_for('login') }}">Log in</a>{% endif %}
+  <button class="mobile-toggle" aria-label="Toggle menu">☰</button></div>
+</nav>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">F</span> foodie<span class="brand-dot">.</span></a><p>Made with <span class="orange">♥</span> for people who love good food.</p><small>© 2026 Foodie. Demo college project.</small></footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
